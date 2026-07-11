@@ -645,8 +645,9 @@ if (importName && importIdsRaw) {
             <template v-if="displayedListings.length > 0">
               <ListingCard v-for="listing in displayedListings" :key="listing.id" :id="`listing-${listing.id}`"
                 :listing="listing" :searchQuery="highlightQuery" :selected="listing.id === selectedId" :isDark="isDark"
-                :hasSaleNumbers="hasSaleNumbers" :isSaved="savedIds.has(listing.id)" :isVisited="visitedIds.has(listing.id)"
-                :showReorder="activeTab === 'favorites'" :canMoveUp="savedOrder.indexOf(listing.id) > 0"
+                :hasSaleNumbers="hasSaleNumbers" :isSaved="savedIds.has(listing.id)"
+                :isVisited="visitedIds.has(listing.id)" :showReorder="activeTab === 'favorites'"
+                :canMoveUp="savedOrder.indexOf(listing.id) > 0"
                 :canMoveDown="savedOrder.indexOf(listing.id) < savedOrder.length - 1"
                 :lists="activeTab === 'lists' && activeList ? [] : savedLists"
                 :showRemoveFromList="activeTab === 'lists' && !!activeList" @click="selectedId = listing.id"
@@ -782,11 +783,11 @@ if (importName && importIdsRaw) {
                 <span class="text-xl shrink-0 mt-0.5">🗺️</span>
                 <div>
                   <p class="font-bold text-sm" :class="isDark ? 'text-white' : 'text-stone-900'">Map</p>
-                  <p class="text-sm mt-0.5" :class="isDark ? 'text-white/60' : 'text-stone-500'">Coral dots are sales.
-                    Gold
-                    stars are your favorites. Click any pin to see details, or click a listing card to highlight it on
+                  <p class="text-sm mt-0.5" :class="isDark ? 'text-white/60' : 'text-stone-500'">Coral dots are sales,
+                    gold
+                    stars are favorites. Click any pin to see details, or click a listing card to highlight it on
                     the
-                    map.</p>
+                    map. Show/hide yourself or visited sales with the buttons on the map.</p>
                 </div>
               </div>
             </div>
